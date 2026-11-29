@@ -5,14 +5,14 @@
   "type": "module",
   "description": "MERCADIA v3 \u2014 rival merchant dynasties reshape a canal-and-tramway city, one deliberate turn at a time.",
   "scripts": {
-    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1 --var ENVIRONMENT:local",
     "dev:client": "vite",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
     "build": "npm run typecheck && vite build",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
     "balance": "npx tsx scripts/balance.ts",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy --var GIT_SHA:$(git rev-parse HEAD)"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261121.1",

@@ -19,5 +19,8 @@
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["MercadiaRoom"] }
   ],
+  // Public, allowlisted label reported by /api/health. `npm run dev` overrides it with `--var ENVIRONMENT:local`;
+  // `npm run deploy` adds `--var GIT_SHA:<commit>` so /api/health reports the deployed release.
+  "vars": { "ENVIRONMENT": "production" },
   "observability": { "enabled": true }
 }
