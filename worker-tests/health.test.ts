@@ -22,7 +22,7 @@ const expectContractHeaders = (res: Response) => {
 };
 
 const CREDENTIAL_URL = 'https://deploy-bot:ghp_SuperSecretToken123@github.com/misty-step/mercadia.git#abc1234';
-const TOKEN_LIKE = 'sk_live_9f8E7d6C5b4A3z2Y1x0W';
+const TOKEN_LIKE = 'a8F3kQ9zX2mN7pL4vR6tY1wEu5'; // plain alphanumeric, token-shaped (not hex, so never a SHA)
 
 describe('/api/health', () => {
   it('GET returns 200 JSON, no-store, status ok, environment and release (and keeps existing fields)', async () => {
@@ -68,7 +68,7 @@ describe('/api/health', () => {
     expectContractHeaders(res);
     const raw = await res.text();
     const headers = JSON.stringify([...res.headers]);
-    for (const needle of [CREDENTIAL_URL, TOKEN_LIKE, 'ghp_SuperSecretToken123', 'deploy-bot', 'github.com', 'sk_live']) {
+    for (const needle of [CREDENTIAL_URL, TOKEN_LIKE, 'ghp_SuperSecretToken123', 'deploy-bot', 'github.com', 'a8F3kQ9z']) {
       expect(raw).not.toContain(needle);
       expect(headers).not.toContain(needle);
     }
