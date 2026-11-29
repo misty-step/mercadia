@@ -1,10 +1,10 @@
 // MERCADIA Worker: a small API, WebSocket routing to room Durable Objects, static assets.
-import { VERSION } from './shared/constants';
+import { healthResponse, type HealthEnv } from './health';
 import { isRoomCode, makeRoomCode } from './shared/room';
 
 export { MercadiaRoom } from './room-do';
 
-export interface Env {
+export interface Env extends HealthEnv {
   ASSETS: Fetcher;
   GAME_ROOMS: DurableObjectNamespace;
 }
@@ -28,7 +28,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    if (path === '/api/health') return json({ ok: true, game: 'mercadia', version: VERSION });
+    if (path === '/api/health') return healthResponse(request, env);
 
     if (path === '/api/rooms') {
       if (request.method !== 'POST') return json({ ok: false, error: 'Use POST to create a room' }, 405);

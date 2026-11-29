@@ -30,6 +30,13 @@ Off-turn Ready/Cancel Ready → one `state` for the CURRENT turn (own draft/flag
 Resolution runs when the last human seat's Ready is recorded, guarded by `lastResolved`; `resolved` carries state + summary together.
 The Durable Object persists room + game in one `transactionSync` per handled message; pings never reach the core.
 
+## Health (`src/health.ts`)
+`GET /api/health` → 200 `application/json`, `Cache-Control: no-store`, `{status:"ok", ok, service, game, version, environment, release}`;
+`HEAD` → same status and headers, empty body; other methods → 405 JSON (`Allow: GET, HEAD`). The route runs Worker-first, never the SPA fallback.
+`environment` = `APP_ENV` ?? `ENVIRONMENT` mapped onto `production|preview|staging|development|test|local` (`prod`/`dev` aliases), anything else
+`development`. `release` = first of `RELEASE`, `GIT_SHA`, `COMMIT_SHA` that is a 7–40 hex SHA (lowercased) or clean semver, else `VERSION`.
+Raw env strings are never echoed. `wrangler.jsonc` sets `ENVIRONMENT=production`; `npm run dev` passes `ENVIRONMENT:local`; `npm run deploy` passes `GIT_SHA`.
+
 ## Client
 `Session` (solo/hotseat via `LocalMatch`, room via WebSocket + `RoomClient` reconciler), `Board` (still canvas, one rAF per dirty flag),
 `HUD`, `screens`. `window.__mercadia` is a read-only inspector on localhost / `?dev=1`.
